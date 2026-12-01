@@ -62,6 +62,15 @@ let batterBox = {
     h: 600
 }
 
+let swingImg;
+
+let swing = {
+    x: 960,
+    y: 540
+}
+
+let swingAngle = 0;
+
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
@@ -75,6 +84,7 @@ async function setup() {
     pjsImg = await loadImage('assets/images/craiyon_205903_image.png');
     trashImg = await loadImage('assets/images/craiyon_205032_image.png');
     bowlImg = await loadImage('assets/images/craiyon_141437_image.png');
+    swingImg = await loadImage(' assets/images/vecteezy_simple-wooden-swing-with-rope-hanging-isolated_73682323.png');
 
 
     //array of memory shards with each pos and name using a function with parameters
@@ -143,6 +153,10 @@ function draw() {
         drawBatter();
     }
 
+    else if (currentMemory === 'Swing') {
+        drawSwing();
+    }
+
     else {
         //calls memorytext function
         memoryNameTxt();
@@ -171,6 +185,11 @@ function drawPaintCanvas() {
     }
     //shows the image/painting 
     image(painting, paintingBox.x, paintingBox.y);
+}
+
+function drawSwing() {
+    //draws swing
+    image(swingImg, swing.x, swing.y);
 }
 /**
  * placeholder style of each memory name
