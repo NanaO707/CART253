@@ -71,6 +71,7 @@ let swing = {
 
 let swingAngle = 0;
 let swingSpeed = 0;
+let swingTime = 0;
 
 
 
@@ -210,6 +211,12 @@ function drawSwing() {
         swingSpeed = 0.99 * swingSpeed;
         //moves the swing
         swingAngle += swingSpeed;
+
+
+        //calculatees time for when the swing is moving. referencing abs() p5
+        if (abs(swingSpeed) > 0.001) {
+            swingTime += deltaTime;
+        }
     }
 
     push();
@@ -217,12 +224,14 @@ function drawSwing() {
     translate(swing.x, swing.y);
     //twisting swing
     rotate(swingAngle);
-
-    // //centers image
-    // imageMode(CENTER);
     //draws swing
     image(swingImg, 0, 0, swingImg.width / 6, swingImg.height / 6);
     pop();
+
+    //5 secs of swinging unlocks a story element
+    unlockStory(swingTime, 'bleh bleh bleh');
+
+
 }
 /**
  * placeholder style of each memory name
@@ -375,10 +384,18 @@ function drawBatter() {
     image(batter, batterBox.x, batterBox.y);
 
     //5 secs of erasing batter unlocks a story element
-    if (eraseBatterTime > 5000) {
+    unlockStory(eraseBatterTime, 'bleh bleh bleh');
 
-        memoryStoryTxt('bleh bleh bleh');
+
+}
+/**
+ *Unlock the story function with parameters
+*/
+function unlockStory(time, message) {
+    //5 seconds after it unlocks a story element 
+    if (time > 5000) {
+        //the story message per memory
+        memoryStoryTxt(message);
     }
-
 
 }
