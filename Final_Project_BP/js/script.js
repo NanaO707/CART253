@@ -66,10 +66,10 @@ let swingImg;
 
 let swing = {
     x: 960,
-    y: 540
+    y: 200
 }
 
-let swingAngle = 0.5;
+let swingAngle = 0;
 let swingSpeed = 0;
 
 
@@ -194,13 +194,26 @@ function drawPaintCanvas() {
 */
 function drawSwing() {
 
+    if (mouseIsPressed) {
+        swingAngle += (mouseX - pmouseX) * 0.004;
+        swingSpeed = 0;
+
+    }
+
+    else {
+        swingSpeed -= swingAngle * 0.006;
+        swingSpeed = 0.99 * swingSpeed;
+        swingAngle += swingSpeed;
+    }
+
     push();
     //new swing origin point
     translate(swing.x, swing.y);
     //twisting swing
     rotate(swingAngle);
-    //centers image
-    imageMode(CENTER);
+
+    // //centers image
+    // imageMode(CENTER);
     //draws swing
     image(swingImg, 0, 0, swingImg.width / 6, swingImg.height / 6);
     pop();
