@@ -21,5 +21,7 @@ This bit should attribute any code, assets or other elements used taken from oth
 
 > - The swing image is from (https://www.vecteezy.com/)
 
+> - The fairy image is from(https://i.pinimg.com/1200x/d5/f7/a8/d5f7a8c6c8aa67a32d9e303857739bf4.jpg).Photoshop used to cut the image into 3 desired pieces.
+
 ## License
 > This project is licensed under a Creative Commons Attribution ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)) license with the exception of libraries and other components with their own licenses.

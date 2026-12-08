@@ -34,6 +34,15 @@ let currentMemory = 'mirror';
 //button to return to mirror scene
 let homeButton;
 
+//fairy dress braid strands
+let braidImgs = [];
+
+let braid = {
+    x: 960,
+    y: 150
+}
+
+let braidSteps = 0;
 
 //the visual graphics
 let painting;
@@ -88,7 +97,14 @@ async function setup() {
     pjsImg = await loadImage('assets/images/craiyon_205903_image.png');
     trashImg = await loadImage('assets/images/craiyon_205032_image.png');
     bowlImg = await loadImage('assets/images/craiyon_141437_image.png');
-    swingImg = await loadImage(' assets/images/vecteezy_simple-wooden-swing-with-rope-hanging-isolated_73682323.png');
+    swingImg = await loadImage('assets/images/vecteezy_simple-wooden-swing-with-rope-hanging-isolated_73682323.png');
+
+    //load fairy dress strand parts
+    braidImgs = [
+        await loadImage('assets/images/s1.png'),
+        await loadImage('assets/images/s2.png'),
+        await loadImage('assets/images/s3.png'),
+    ];
 
 
     //array of memory shards with each pos and name using a function with parameters
@@ -161,6 +177,10 @@ function draw() {
         drawSwing();
     }
 
+    else if (currentMemory === 'Fairy Dress Braid') {
+        drawBraid();
+    }
+
     else {
         //calls memorytext function
         memoryNameTxt();
@@ -190,6 +210,22 @@ function drawPaintCanvas() {
     //shows the image/painting 
     image(painting, paintingBox.x, paintingBox.y);
 }
+/**
+ * drawBraid function
+*/
+function drawBraid() {
+
+    //lops for all 
+    for (let i = 0; i < 3; i++) {
+        //draw braid images
+        image(braidImgs[0], 700, 300);
+        image(braidImgs[1], 900, 300);
+        image(braidImgs[2], 1100, 300);
+    }
+
+
+}
+
 /**
  * drawSwing function
 */
