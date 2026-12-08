@@ -44,6 +44,8 @@ let braid = {
 
 let braidSteps = 0;
 
+let braidLeft = true;
+
 //the visual graphics
 let painting;
 //the painting box width,height and x & y 
@@ -215,12 +217,10 @@ function drawPaintCanvas() {
 */
 function drawBraid() {
 
-    //lops for all 
+    //loops for all the braid images 
     for (let i = 0; i < 3; i++) {
-        //draw braid images
-        image(braidImgs[0], 700, 300);
-        image(braidImgs[1], 900, 300);
-        image(braidImgs[2], 1100, 300);
+        //draw braid images all at once
+        image(braidImgs[i], 700 + i * 200, 300, braidImgs[i].width, braidImgs[i].height);
     }
 
 
@@ -342,6 +342,19 @@ function mousePressed() {
             draggablePjs = true;
         }
     }
+    //braid going left and right
+    else if (currentMemory === 'Fairy Dress Braid') {
+
+        //click the side of right or left
+        if ((braidLeft && mouseX < braid.x) || (!braidLeft && mouseX > braid.x)) {
+
+            braidSteps++;
+            //makes true false and vice versa for the braid side
+            braidLeft = !braidLeft;
+            console.log(braidSteps);
+        }
+
+    }
 }
 
 /**
@@ -421,7 +434,6 @@ function drawBatter() {
 
     //5 secs of erasing batter unlocks a story element
     unlockStory(eraseBatterTime, 'bleh bleh bleh');
-
 
 }
 /**
