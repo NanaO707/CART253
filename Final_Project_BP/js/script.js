@@ -69,7 +69,10 @@ let swing = {
     y: 540
 }
 
-let swingAngle = 0;
+let swingAngle = 0.5;
+let swingSpeed = 0;
+
+
 
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
@@ -186,10 +189,21 @@ function drawPaintCanvas() {
     //shows the image/painting 
     image(painting, paintingBox.x, paintingBox.y);
 }
-
+/**
+ * drawSwing function
+*/
 function drawSwing() {
+
+    push();
+    //new swing origin point
+    translate(swing.x, swing.y);
+    //twisting swing
+    rotate(swingAngle);
+    //centers image
+    imageMode(CENTER);
     //draws swing
-    image(swingImg, swing.x, swing.y);
+    image(swingImg, 0, 0, swingImg.width / 6, swingImg.height / 6);
+    pop();
 }
 /**
  * placeholder style of each memory name
