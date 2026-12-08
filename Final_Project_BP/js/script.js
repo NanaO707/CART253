@@ -194,15 +194,21 @@ function drawPaintCanvas() {
 */
 function drawSwing() {
 
+    //mouse pressed and dragging the swing in either direction pushes it
     if (mouseIsPressed) {
+        //calculates how far the mouse moved and makes it a small push
         swingAngle += (mouseX - pmouseX) * 0.004;
+        //no swinging while mouse is pressed
         swingSpeed = 0;
 
     }
 
     else {
+        //pull swing back to the original pos 
         swingSpeed -= swingAngle * 0.006;
+        //speed goes down slowly
         swingSpeed = 0.99 * swingSpeed;
+        //moves the swing
         swingAngle += swingSpeed;
     }
 
