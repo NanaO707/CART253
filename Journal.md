@@ -217,6 +217,43 @@ I plan on beginning the apple muffin batter memory as my next memory. Right now 
 ![paint station](<images/Screenshot 2026-11-25 231540.png>)
 
 ---
+## 2026/12/2 - Final project (Week 3)
+
+For week 3, I focused on the apple batter memory. The idea being a nod to licking leftover batter of my moms baked muffins. I wanted users to drag the mouse over the leftover batter in a bowl to "lick" it clean, just like I used to as a child. I used createGraphics similar to the painting station memory and the batter had its own layer. Since the background redraws every frame, the licked spots would come back right away without it. I had to make adjustments to make the licking work which is where I discovered erase in p5. This allowed me to make holes in a layer instead of adding color.
+
+
+I had trouble using it initially and nothing would erase. The bug came from using noStroke so when I drew the batter in setup it interfered making my lines I was erasing invisible. The fix was simple, I just added the stroke back right before the line fixed it. I also made a small error where I wrote mousePressed instead of mouseIsPressed, so it erased just by hovering.
+
+
+I won't lie, the batter idea felt amazing in thoughts yet not in practice. At first I thought the bowl being realistic and the batter an ellipse wouldn't match. I tried adding multiple ellipses but at the end simply using one still looked the best. It had a cartoony kind of silly look that still matched the essence of the project's childhood wonder so I kept the mixed media format.
+
+
+Deciding when the memory is finished was a bit of a hurdle. I originally wanted it to unlock once all the batter was gone, but checking every pixel was too complicated for my timeline. I went with a simpler solution, a trusty timer! I reused a concept in other languages deltaTime but in p5, to calculate the length of time passed in milliseconds. I implemented it only while the user is erasing/licking the batter. After 5 seconds of licking, the story  elements unlock.
+
+
+Every memory needs to show its story once it's done, so I made a function called memoryStoryTxt with a message parameter. Then I noticed the batter and the swing would both check if 5 seconds had passed. As a result I made another function called unlockStory to be the universal check. I also learned that numbers passed into a function are only copies, which is why each memory still needs its own timer counting up. It's the same idea as last week, where I kept noticing repeated code and turned it into one function. I was able to complete the story in google docs!
+
+
+In all honesty I'm behind my original schedule. Commenting and reorganizing my code took longer than planned, but I think it's worth it since everything is easier to read now. Next, I need to build the swing and the braid, then add the story text, sound, and an ending. I am leaning more into thinking that the final puzzle might be cut. An issue I often find myself facing is whether its game jams or school projects are over-scoping the full circle grander idea and the realistic timeline that persists under every circumstance.
+
+
+![alt text](images/image.png)
+
+
+
+## 2026/12/07 - Final project (Week 4)
+
+Week 4 was the busiest week. I built the last two memories, added the story, sound, and an ending, and polished the visuals.The week of December 3rd, I got sick twice on Monday and the weekend and ended up making a visit to the hospital. My health was not at its highest peak, and I lost several days I had planned for the project. When I looked at the work, I had to be realistic about what I could finish and I rescoped. I focused most of my energy on getting all five memories working with their stories.
+
+For the swing, my plan in week 1 was to twist it and let it unravel. However, I realised the twisting would be much more difficult to implement with images so I changed it to pushing the swing instead. Here I was able to use rotate and translate to move the origin to where the ropes are tied to swing from the very top. When the mouse is released, the swing keeps going because of a simple gravity calculation. The more it's tilted, the more it gets pulled back to the middle allowing it to move back and forth like a real swing. Multiplying the speed by 0.99 every frame slows it down until it stops. I spent quite a bit of time finnicking with the values until it felt right. I also tested following the mouse with a map but it was stiff. Pmouse ended up closer to what I had envisioned because it felt more like pushing a friend on a swing. One bug took a while to find was the story never showed because I wrote abs(swingTime) instead of abs(swingSpeed).
+
+The braid was the hardest memory  and one that I'm really proud of how it turned out. I cut three strands out of a fairy costume photo so they'd look like real fabric in Photoshop. This memory feels very interactive and similar to the feeling I had as a kid. I thought about how the users could experience that calmness so I made it click the left side and then the right side. With this the braids calculate being crossed over and interchanged to create the effect. I used a boolean to keep track of what sides turn it is. The strands swap places in an array using destructuring making two values in one line. Every cross of the braid it gets added to an array and the braid incrementally is built piece by piece. Adding the tilting for the sides really helped make it look like a braid. Issues I ran through was at one point the sketch froze on the fourth click because I was reading from the wrong array. The braid stops at 8 crosses and loose strands always hanging at the end similar to real life and in my memorie!.
+
+For the painting station, I put the painting on an easel image. I think this small add on really helped elevate the feeling from that memory. I adjusted the second layer to be the same size as the canvas in the image. I also added the 3 colours palette where pressing 1, 2, and 3 keys changes the paint.
+
+The story was already written in google docs but I had added it to the code for each memory. Instead of a typewriter effect I opted for a fade in and changed the font. I added the crying sound for the PJs, like I planned in week 1, and decided to add background music for ambiance and I think it elevated the project quite a bit. Although pushing to GitHub failed because my music file was 108 MB. After a quick google search there was a 100 MB limit, so I had to undo my commits. I also tried to shorten the music but it was in the wrong file format so I simply chose different music from freesound that was just as lovely and didn't break my git repository. I also reused the gradient from my arrays prototype because the black bg felt bleak and not like a childhood wonder at all. I also used a button style from Uiverse.io because the default one was lacking visually.
+
+Like I thought might happen in week 2, I cut the final puzzle because of the time I lost while sick. Instead, once all five memories are done, the mirror shows an ending message, and clicking reloads the page to start over. I'm proud of how it turned out. It went from a silly essence to something that actually feels like my childhood in a lot of ways. Still an homage to continuously learning and I'm working a lot individually and spending time with myself like I did in the braiding memory. I do love this project message and I hope it translates through my code, imagery, and sounds. It was a nice sentiment to think back on these memories when writing as well as coding. It's funny in a way because I was stressed a lot but in the end I did get to revisit my memories locked further in my brain.
 
 ![alt text](<images/Screenshot 2026-12-09 013537.png>)
 ![alt text](<images/Screenshot 2026-12-09 013555.png>)

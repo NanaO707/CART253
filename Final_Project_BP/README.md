@@ -2,13 +2,24 @@
 
 Bella Perez
 
+## Journal Below!!
+
+[Reflective Journal](Journal.md)
+
+## Project!!
+
 [View this project online](https://nanao707.github.io/CART253/Final_Project_BP/index.html)
 
 [View code](https://github.com/NanaO707/CART253/blob/main/Final_Project_BP/js/script.js)
 
+![homepage](<../images/Screenshot 2026-12-09 013537.png>)
+
 ## Description
 
-Innocuous Memories is an interactive story and while playful it also earnestly reconnects with my childhood wonder through tears, solace and jubilee.
+ Mirrors' symbolism can extend to our self-image, reflection, distortion, and memories. I feel that as I’ve grown older, I’ve felt as if I've lost my childhood wonder. I took times of earnest joy, tears, and jubilee from my childhood to reconnect with a younger and innocent part of myself.
+ Part story and interactivity based on my own memories. Enjoy!
+
+### How to play/interact:
 
 Click on each shard to unlock a memory of the past. Each shard has a different interaction! Complete every action for 5secs minimum!
 
@@ -28,12 +39,22 @@ Click left and then right to make a braid!
 Drag your favourite pjs into the trashcan:/
 
 Click the return to missing shards button to return to the main scene.
+At the end click anywhere to reload!
 
 ---
 
-## Attribution
+### Extra! Extra! Screenshots
 
-This bit should attribute any code, assets or other elements used taken from other sources. For example:
+![alt text](image.png)
+![alt text](<../images/Screenshot 2026-12-09 013555.png>)
+![alt text](<../images/Screenshot 2026-12-09 013657.png>)
+![alt text](<../images/Screenshot 2026-12-09 013731.png>)
+![alt text](<../images/Screenshot 2026-12-09 013713.png>)
+![alt text](<../images/Screenshot 2026-12-09 013613.png>)
+
+
+
+## Attribution
 
 > - This project uses [p5.js](https://p5js.org).
 > - The shard image is from (https://pixabay.com/photos/shard-broken-glass-glass-sharp-8296/)
