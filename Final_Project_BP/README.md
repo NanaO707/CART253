@@ -4,7 +4,7 @@ Bella Perez
 
 ## Journal Below!!
 
-[Reflective Journal](Journal.md)
+[Reflective Journal](https://github.com/NanaO707/CART253/blob/main/Journal.md)
 
 ## Project!!
 
