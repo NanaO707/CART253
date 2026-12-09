@@ -37,16 +37,18 @@ let homeButton;
 //fairy dress braid strands
 let braidImgs = [];
 
+//the strands that crosses over to make the braid
+let braidCrosses = [];
+
 //braid spots left middle right
 let braidOrder = [0, 1, 2];
 
+//where the braid is
 let braid = {
     x: 960,
     y: 150
 }
-
-let braidSteps = 0;
-
+//left side of the braid
 let braidLeft = true;
 
 //the visual graphics
@@ -220,14 +222,54 @@ function drawPaintCanvas() {
 */
 function drawBraid() {
 
-    //loops 3 spots of left middle right
-    for (let i = 0; i < 3; i++) {
-        //the strand on its spot 
-        let strand = braidImgs[braidOrder[i]];
-        //draw braid image in its spot 
-        image(strand, 700 + i * 200, 300, strand.width, strand.height);
+    let tilt = 0.6;
+
+    //loops every braid cross over
+    for (let i = 0; i < braidCrosses.length; i++) {
+        push();
+        //each strand is lower 
+        translate(braid.x, braid.y + i * 45);
+
+        //tilt the strand
+        rotate(tilt);
+
+        //a small strand goes over the other
+        image(braidImgs[braidCrosses[i]], -30, -70, 60, 150);
+
+        pop();
+
+        //alternates the tilt for the next strand 
+        tilt = -tilt;
     }
 
+    //loose strands start where the braid ends 
+    let looseY = braid.y + braidCrosses.length * 45;
+
+    //loops 3 spots of left middle right
+    for (let i = 0; i < 3; i++) {
+
+        push();
+
+        translate(braid.x, looseY);
+        //spreads the strands out 
+        rotate(0.25 - i * 0.25);
+
+        //the strand on its spot 
+        let strand = braidImgs[braidOrder[i]];
+
+        //draw braid image in its spot 
+        image(strand, -40, 0, 80, 300);
+
+        pop();
+    }
+
+    //if  the braidcrosses is done the story is revealed
+    if (braidCrosses.length >= 8) {
+
+        memoryStoryTxt('bleh bleh bleh');
+
+
+    }
 }
 
 /**
@@ -349,8 +391,8 @@ function mousePressed() {
     //braid going left and right
     else if (currentMemory === 'Fairy Dress Braid') {
 
-        // if the click side matches the right or left
-        if ((braidLeft && mouseX < braid.x) || (!braidLeft && mouseX > braid.x)) {
+        // if the braid isn't finished and if the click side matches the right or left
+        if (braidCrosses.length < 8 && ((braidLeft && mouseX < braid.x) || (!braidLeft && mouseX > braid.x))) {
 
             braidSteps++;
 
@@ -365,7 +407,8 @@ function mousePressed() {
                 [braidOrder[2], braidOrder[1]] = [braidOrder[1], braidOrder[2]];
             }
 
-
+            //the strand that goes over the middle is added to the braid
+            braidCrosses.push(braidOrder[1]);
             //makes true false and vice versa for the braid side
             braidLeft = !braidLeft;
         }
