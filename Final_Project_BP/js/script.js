@@ -2,8 +2,7 @@
  * Innocuous Memories: shards of the past
  * Bella Perez
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * Innocuous Memories is an interactive story and while playful it also earnestly reconnects with my childhood wonder through tears, solace and jubliee.
  */
 
 "use strict";
@@ -51,26 +50,40 @@ let braid = {
 //left side of the braid
 let braidLeft = true;
 
+let paintColor;
 //the visual graphics
 let painting;
-//the painting box width,height and x & y 
-let paintingBox = {
-    x: 460,
-    y: 140,
-    w: 1000,
-    h: 800
+
+//easel img 
+let easelImg;
+
+//easel width,height and x & y 
+let easel = {
+    x: 560,
+    y: 40,
+    w: 800,
+    h: 1000
 }
 
+//the painting box width,height and x & y 
+let paintingBox = {
+    x: 762,
+    y: 230,
+    w: 400,
+    h: 458
+}
+//pjs x&y
 let pjs = {
     x: 200,
     y: 450,
 }
-
+//trashCan x&y
 let trashCan = {
     x: 1500,
     y: 100,
 }
 
+//the bat
 let batterBox = {
     x: 660,
     y: 240,
@@ -78,8 +91,10 @@ let batterBox = {
     h: 600
 }
 
+//swing image
 let swingImg;
 
+//the swing x & y 
 let swing = {
     x: 960,
     y: 200
@@ -101,6 +116,7 @@ async function setup() {
 
     //load images
     shardImg = await loadImage('assets/images/craiyon_223825_image.png');
+    easelImg = await loadImage('assets/images/f377de27-6323-42ce-8db3-aacb325cf76b.png');
     pjsImg = await loadImage('assets/images/craiyon_205903_image.png');
     trashImg = await loadImage('assets/images/craiyon_205032_image.png');
     bowlImg = await loadImage('assets/images/craiyon_141437_image.png');
@@ -135,9 +151,6 @@ async function setup() {
 
     //referencing p5
     painting = createGraphics(paintingBox.w, paintingBox.h);
-    //change painting bg color to white
-    painting.background(255);
-
 
     //referencing p5
     batter = createGraphics(batterBox.w, batterBox.h);
@@ -149,6 +162,9 @@ async function setup() {
 
     //batter leftover chunk for now
     batter.ellipse(305, 335, 280, 250);
+
+    //red paint
+    paintColor = color(255, 0, 0);
 
 }
 
@@ -202,7 +218,7 @@ function drawPaintCanvas() {
     if (mouseIsPressed && detectObjectOnMouse(paintingBox.x, paintingBox.y, paintingBox.w, paintingBox.h)) {
 
         //red paint (placeholder)
-        painting.stroke(250, 0, 0);
+        painting.stroke(paintColor);
         //line thickness
         painting.strokeWeight(20);
 
@@ -214,8 +230,29 @@ function drawPaintCanvas() {
             mouseY - paintingBox.y
         );
     }
+
+    image(easelImg, easel.x, easel.y, easel.w, easel.h);
     //shows the image/painting 
     image(painting, paintingBox.x, paintingBox.y);
+}
+
+/**
+ * On keypressed pressing 1,2, or 3 changes paint color to red,green,or blue 
+*/
+function keyPressed() {
+
+    //red
+    if (key === '1') {
+        paintColor = color(255, 0, 0);
+    }
+    //green
+    else if (key === '2') {
+        paintColor = color(0, 255, 0);
+    }
+    //blue
+    else if (key === '3') {
+        paintColor = color(0, 0, 255);
+    }
 }
 /**
  * drawBraid function
@@ -393,8 +430,6 @@ function mousePressed() {
 
         // if the braid isn't finished and if the click side matches the right or left
         if (braidCrosses.length < 8 && ((braidLeft && mouseX < braid.x) || (!braidLeft && mouseX > braid.x))) {
-
-            braidSteps++;
 
             //the outer strand over the middle 
             if (braidLeft) {
