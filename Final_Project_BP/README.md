@@ -6,9 +6,9 @@ Bella Perez
 
 ## Description
 
-Innocuous Memories is an interactive story and while playful it also earnestly reconnects with my childhood wonder through tears, solace and jubliee.
+Innocuous Memories is an interactive story and while playful it also earnestly reconnects with my childhood wonder through tears, solace and jubilee.
 
-Click on each shard to unlock a memory of the past. Each shard has a different interaction!
+Click on each shard to unlock a memory of the past. Each shard has a different interaction! Complete every action for 5secs minimum!
 
 -Swing:
  Hold the mouse click and drag it left or right to swing!
@@ -49,6 +49,8 @@ This bit should attribute any code, assets or other elements used taken from oth
 > - Child crying 240811_165557_FR_Toddler_crying by kevp888 -- https://freesound.org/s/753414/ -- License: Attribution 4.0
 
 > - Emotional Piano by Migfus20 -- https://freesound.org/s/759641/ -- License: Creative Commons 0
+
+> - button css code styling https://uiverse.io/njesenberger/thin-owl-11
 
 
 ## License

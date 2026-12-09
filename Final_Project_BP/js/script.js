@@ -2,10 +2,13 @@
  * Innocuous Memories: shards of the past
  * Bella Perez
  * 
- * Innocuous Memories is an interactive story and while playful it also earnestly reconnects with my childhood wonder through tears, solace and jubliee.
+ * Innocuous Memories is an interactive story and while playful it also earnestly reconnects with my childhood wonder through tears, solace and jubilee.
  */
 
 "use strict";
+
+//array for the gradient background
+let gradient = [];
 
 //reusing the same image 
 let shardImg = [];
@@ -16,25 +19,28 @@ let shards = [];
 let pjsImg;
 let trashImg;
 
-//sounds
-
-//pjs crying sound
+//sounds effects and bg music 
 let cryingSound;
 let bgMusic;
 
-//for bg music
+//true when bg music plays
 let musicOn = false;
 
 //bowl image for apple muffins memory
 let bowlImg;
+
+//the leftover or "licked" batter
 let batter;
 
+//how long the batter is being erased for
 let eraseBatterTime = 0;
 
 //user holding pjs
 let draggablePjs = false;
+
 //variable for if the pj's are in the garbage
 let pjsInGarbage = false;
+
 
 // the main mirror scene
 let currentMemory = 'mirror';
@@ -65,7 +71,7 @@ let braidLeft = true;
 //paint colors variable
 let paintColor;
 
-//the visual graphics
+//layer for the painting canvas
 let painting;
 
 //paint time 
@@ -100,7 +106,7 @@ let trashCan = {
     y: 100,
 }
 
-//the bat
+//the batter 
 let batterBox = {
     x: 660,
     y: 240,
@@ -116,15 +122,19 @@ let swing = {
     x: 960,
     y: 200
 }
-
+// how far the swing is tilted
 let swingAngle = 0;
+//the speed of the swing
 let swingSpeed = 0;
+//length of swinging time
 let swingTime = 0;
 
 
 
 /**
- * OH LOOK I DIDN'T DESCRIBE SETUP!!
+ * Async used to load images and sounds. Creates the canvas and creates the 5 shards.
+ * Also contains a return button styling used from Universe.io by njesenberger.
+ * Contains the painting and batter create graphics.
 */
 async function setup() {
 
@@ -162,7 +172,17 @@ async function setup() {
     ];
 
     // creating button to return home 
-    homeButton = createButton('Return to missing shards');
+    homeButton = createButton('');
+
+    //adds the 3 layers borrowed from Universe.io by njesenberger for styling
+    homeButton.html(
+        '<div class="button-top">Return to missing shards</div>' +
+        '<div class="button-bottom"></div>' +
+        '<div class="button-base"></div>'
+    );
+
+    //adds button to class
+    homeButton.addClass('button');
     //button pos
     homeButton.position(50, 50);
     //on mouse clicked returns to mirror memory and hides the button
@@ -170,10 +190,11 @@ async function setup() {
     //default set to hide
     homeButton.hide();
 
-    //referencing p5
+
+    //referencing p5 seperate layer for the painting canvas
     painting = createGraphics(paintingBox.w, paintingBox.h);
 
-    //referencing p5
+    //referencing p5 layer for the batter
     batter = createGraphics(batterBox.w, batterBox.h);
 
     //no outline
@@ -186,25 +207,34 @@ async function setup() {
 
     //red paint
     paintColor = color(255, 0, 0);
-
 }
 
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * The draw function draws the gradient the and all the memory shards. Also the story text.
 */
 function draw() {
-    background(0);
+
+    //draws the gradient
+    drawGradient();
 
     //if the current memory is the full broken mirror
     if (currentMemory === 'mirror') {
-        //for loop to draw all the shards 
-        for (let i = 0; i < shards.length; i++) {
-            image(shardImg, shards[i].x, shards[i].y);
 
+        //if all mememories are done roll the outro 
+        if (memoriesDone()) {
+            memoryStoryTxt("Thank you for interacting with Innocuous Memories: shards of the past. Sometimes going back to remember the interactions and the sources of solace, tears, and home can be filled with love. I remember now, and I'm glad to have been able to share this with you.\n\nThe end…");
         }
 
+        else {
+            //for loop to draw all the shards
+            for (let i = 0; i < shards.length; i++) {
+                image(shardImg, shards[i].x, shards[i].y);
+
+            }
+        }
     }
+
     //paint station memory draws the canvas
     else if (currentMemory === 'Paint Station') {
         drawPaintCanvas();
@@ -213,32 +243,28 @@ function draw() {
     else if (currentMemory === 'Pjs') {
         drawPjs();
     }
+    //apple batter memory and draws bowl and batter
     else if (currentMemory === 'Apple Batter') {
         drawBatter();
     }
-
+    //swing memory and draws the swing
     else if (currentMemory === 'Swing') {
         drawSwing();
     }
-
+    //braid memory and draws the strands of the dress
     else if (currentMemory === 'Fairy Dress Braid') {
         drawBraid();
     }
 
-    else {
-        //calls memorytext function
-        memoryNameTxt();
-    }
-
 }
 /**
- * draw the paint canvas
+ * drawPaintCanvas draws the easel and allows the user painting on the canvas holding the mouse. After 5 seconds of painting it unlocks the story.
 */
 function drawPaintCanvas() {
     // detects if the mouse is inside the easel and that mouse pressed is true
     if (mouseIsPressed && detectObjectOnMouse(paintingBox.x, paintingBox.y, paintingBox.w, paintingBox.h)) {
 
-        //red paint (placeholder)
+        //paint color depending on if 1 2 or 3 is pressed
         painting.stroke(paintColor);
         //line thickness
         painting.strokeWeight(20);
@@ -251,14 +277,17 @@ function drawPaintCanvas() {
             mouseY - paintingBox.y
         );
 
+        //how long the user has been painting
         paintTime += deltaTime;
     }
 
+    //draws the image of the easel
     image(easelImg, easel.x, easel.y, easel.w, easel.h);
     //shows the image/painting 
     image(painting, paintingBox.x, paintingBox.y);
 
-    unlockStory(paintTime, "As a small child in preschool, my favourite station during activities was always painting. It felt like the one place where I could be in solitude and happiness in the bursting ability to create.")
+    //story element unlocked after 5secs of painting
+    unlockStory(paintTime, "As a small child in preschool, my favourite station during activities was always painting. It felt like the one place where I could be in solitude and happiness in the bursting ability to create.");
 }
 
 /**
@@ -280,10 +309,11 @@ function keyPressed() {
     }
 }
 /**
- * drawBraid function
+ * drawBraid function draws the braided look for strands with its loose strands as well.
 */
 function drawBraid() {
 
+    //the starting rotation of the first strand 
     let tilt = 0.6;
 
     //loops every braid cross over
@@ -329,13 +359,11 @@ function drawBraid() {
     if (braidCrosses.length >= 8) {
 
         memoryStoryTxt("I used to own a fairy Halloween costume that I wore year-round; when bored, I taught myself how to braid with the strands that looked like long leaves. A calming pastime that I hold dear.");
-
-
     }
 }
 
 /**
- * drawSwing function
+ * drawSwing function lets users drag with their mouse to emulate pushing a swing.
 */
 function drawSwing() {
 
@@ -366,7 +394,7 @@ function drawSwing() {
     push();
     //new swing origin point
     translate(swing.x, swing.y);
-    //twisting swing
+    // angle swing
     rotate(swingAngle);
     //draws swing
     image(swingImg, 0, 0, swingImg.width / 6, swingImg.height / 6);
@@ -378,14 +406,8 @@ function drawSwing() {
 
 }
 /**
- * placeholder style of each memory name
+ * This function shows a story's memory in text and adds a fade in while placing in a box.
 */
-function memoryNameTxt() {
-    fill(255);
-    textSize(50);
-    text(currentMemory, 500, 500);
-}
-
 function memoryStoryTxt(message) {
 
     //text slowly fades in 
@@ -396,7 +418,7 @@ function memoryStoryTxt(message) {
     fill(255, storyFade);
 
     //font
-    textFont('Kristen ITC')
+    textFont('Kristen ITC');
     textSize(30);
     textAlign(CENTER, CENTER);
     //text within the box
@@ -438,7 +460,7 @@ function detectObjectOnMouse(x, y, w, h) {
         mouseY < y + h;
 }
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * Per p5 runs once every click. This functions plays the bg music and opens the memories. Also takes care of Pj dragging and braid the fairy costume strands.
 */
 function mousePressed() {
 
@@ -521,7 +543,7 @@ function drawPjs() {
 
     //if pjs are not in the garbage can then the pjs image is drawn
     if (pjsInGarbage === false) {
-        //drws pjs
+        //draws pjs
         image(pjsImg, pjs.x, pjs.y, pjsImg.width / 2, pjsImg.height / 2);
     }
 
@@ -553,10 +575,11 @@ function mouseReleased() {
 }
 
 /**
- * detects if the mouse is inside the batter and that mouse pressed is true.
+ * Detects if the mouse is inside the batter and that mouse pressed is true. After batter is "licked" the story is unlocked.
 */
 function drawBatter() {
 
+    //erases the batter while holding the mouse on over the batter
     if (mouseIsPressed && detectObjectOnMouse(batterBox.x, batterBox.y, batterBox.w, batterBox.h)) {
 
         //sets erase to full strength referencing p5
@@ -590,7 +613,7 @@ function drawBatter() {
 
 }
 /**
- *Unlock the story function with parameters
+ *unlockStory function displays the story memory after 5secs.
 */
 function unlockStory(time, message) {
     //5 seconds after it unlocks a story element 
@@ -599,4 +622,33 @@ function unlockStory(time, message) {
         memoryStoryTxt(message);
     }
 
+}
+
+/**
+ * For the draw function, loops to apply gradient colors using stroke based on canvas width. Reused code from arrays Prototype.
+ */
+function drawGradient() {
+
+    //loops every line less than the width of the canvas
+    for (let i = 0; i < width; i++) {
+
+        //the line position based on canvas width is given an rgb value
+        gradient[i] = map(i, 0, width, 0, 255);
+
+        //colors the line(stroke) from the array
+        stroke(100, gradient[i], 250);
+        //draws a vertical line
+        line(i, 0, i, height);
+    }
+
+    noStroke();
+}
+/**
+ *  memoriesDone checks that every shard/memory is completed
+ */
+function memoriesDone() {
+
+    return swingTime > 5000 && pjsInGarbage === true &&
+        eraseBatterTime > 5000 && paintTime > 5000 &&
+        braidCrosses.length >= 8;
 }
