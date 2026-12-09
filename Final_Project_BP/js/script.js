@@ -37,6 +37,9 @@ let homeButton;
 //fairy dress braid strands
 let braidImgs = [];
 
+//braid spots left middle right
+let braidOrder = [0, 1, 2];
+
 let braid = {
     x: 960,
     y: 150
@@ -217,12 +220,13 @@ function drawPaintCanvas() {
 */
 function drawBraid() {
 
-    //loops for all the braid images 
+    //loops 3 spots of left middle right
     for (let i = 0; i < 3; i++) {
-        //draw braid images all at once
-        image(braidImgs[i], 700 + i * 200, 300, braidImgs[i].width, braidImgs[i].height);
+        //the strand on its spot 
+        let strand = braidImgs[braidOrder[i]];
+        //draw braid image in its spot 
+        image(strand, 700 + i * 200, 300, strand.width, strand.height);
     }
-
 
 }
 
@@ -345,13 +349,25 @@ function mousePressed() {
     //braid going left and right
     else if (currentMemory === 'Fairy Dress Braid') {
 
-        //click the side of right or left
+        // if the click side matches the right or left
         if ((braidLeft && mouseX < braid.x) || (!braidLeft && mouseX > braid.x)) {
 
             braidSteps++;
+
+            //the outer strand over the middle 
+            if (braidLeft) {
+                //left strand changes with the middle 
+                [braidOrder[0], braidOrder[1]] = [braidOrder[1], braidOrder[0]];
+            }
+
+            else {
+                //right strand changes with the middle
+                [braidOrder[2], braidOrder[1]] = [braidOrder[1], braidOrder[2]];
+            }
+
+
             //makes true false and vice versa for the braid side
             braidLeft = !braidLeft;
-            console.log(braidSteps);
         }
 
     }
