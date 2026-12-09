@@ -217,3 +217,11 @@ I plan on beginning the apple muffin batter memory as my next memory. Right now 
 ![paint station](<images/Screenshot 2026-11-25 231540.png>)
 
 ---
+
+![alt text](<images/Screenshot 2026-12-09 013537.png>)
+![alt text](<images/Screenshot 2026-12-09 013555.png>)
+![alt text](<images/Screenshot 2026-12-09 013613.png>)
+![alt text](<images/Screenshot 2026-12-09 013657.png>)
+![alt text](<images/Screenshot 2026-12-09 013713.png>)
+![alt text](<images/Screenshot 2026-12-09 013731.png>)
+![alt text](<images/Screenshot 2026-12-09 013743.png>)

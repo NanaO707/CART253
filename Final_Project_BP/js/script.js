@@ -223,7 +223,7 @@ function draw() {
 
         //if all mememories are done roll the outro 
         if (memoriesDone()) {
-            memoryStoryTxt("Thank you for interacting with Innocuous Memories: shards of the past. Sometimes going back to remember the interactions and the sources of solace, tears, and home can be filled with love. I remember now, and I'm glad to have been able to share this with you.\n\nThe end…");
+            memoryStoryTxt("Thank you for interacting with Innocuous Memories: shards of the past. Sometimes going back to remember the interactions and the sources of solace, tears, and home can be filled with love. I remember now, and I'm glad to have been able to share this with you.\n\nThe end…\n\nclick anywhere to start over!");
         }
 
         else {
@@ -474,7 +474,14 @@ function mousePressed() {
         musicOn = true;
     }
 
-    if (currentMemory === 'mirror') {
+    //if memory is current mirror and all memories are done it reloads
+    if (currentMemory === 'mirror' && memoriesDone()) {
+
+        //reloads the page using reg js
+        location.reload();
+    }
+
+    else if (currentMemory === 'mirror') {
 
         //for loop for every shard and uses the array of shards.
         for (let i = 0; i < shards.length; i++) {

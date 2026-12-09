@@ -2,7 +2,9 @@
 
 Bella Perez
 
-[View this project online](URL_FOR_THE_RUNNING_PROJECT)
+[View this project online](https://nanao707.github.io/CART253/Final_Project_BP/index.html)
+
+[View code](https://github.com/NanaO707/CART253/blob/main/Final_Project_BP/js/script.js)
 
 ## Description
 
@@ -27,8 +29,7 @@ Drag your favourite pjs into the trashcan:/
 
 Click the return to missing shards button to return to the main scene.
 
-
-
+---
 
 ## Attribution
 
@@ -52,6 +53,7 @@ This bit should attribute any code, assets or other elements used taken from oth
 
 > - button css code styling https://uiverse.io/njesenberger/thin-owl-11
 
+---
 
 ## License
 > This project is licensed under a Creative Commons Attribution ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)) license with the exception of libraries and other components with their own licenses.

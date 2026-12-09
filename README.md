@@ -155,11 +155,11 @@ I like playing and making games! Specifically, I like story-driven games or thos
 
 ### Innocuous Memories: shards of the past
 
-- [Prototype-Arrays](Final_Project_BP/index.html)
+- [Final Project-online](Final_Project_BP/index.html)
 
- -[View online]()
+- [View code](https://github.com/NanaO707/CART253/blob/main/Final_Project_BP/js/script.js)
 
--[View code]()
+![Main Page](<images/Screenshot 2026-12-09 013537.png>)
 
 
 ## Attribution
