@@ -46,6 +46,10 @@ This bit should attribute any code, assets or other elements used taken from oth
 > - The fairy image is from(https://i.pinimg.com/1200x/d5/f7/a8/d5f7a8c6c8aa67a32d9e303857739bf4.jpg).Photoshop used to cut the image into 3 desired pieces.
 > - The easel image is from(https://www.magnific.com/free-psd/blank-canvas-wooden-easel-ready-art-creation-inspiring-new-beginnings_409983555.htm#fromView=keyword&page=1&position=0&uuid=0b8ba88b-a335-489e-8ede-a9d8d7a1a494&track=ais_hybrid&query=Easel+png).Photoshop used to remove the bg.
 
+> - Child crying 240811_165557_FR_Toddler_crying by kevp888 -- https://freesound.org/s/753414/ -- License: Attribution 4.0
+
+> - Emotional Piano by Migfus20 -- https://freesound.org/s/759641/ -- License: Creative Commons 0
+
 
 ## License
 > This project is licensed under a Creative Commons Attribution ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)) license with the exception of libraries and other components with their own licenses.

@@ -16,6 +16,15 @@ let shards = [];
 let pjsImg;
 let trashImg;
 
+//sounds
+
+//pjs crying sound
+let cryingSound;
+let bgMusic;
+
+//for bg music
+let musicOn = false;
+
 //bowl image for apple muffins memory
 let bowlImg;
 let batter;
@@ -29,6 +38,9 @@ let pjsInGarbage = false;
 
 // the main mirror scene
 let currentMemory = 'mirror';
+
+//story opacity
+let storyFade = 0;
 
 //button to return to mirror scene
 let homeButton;
@@ -50,9 +62,14 @@ let braid = {
 //left side of the braid
 let braidLeft = true;
 
+//paint colors variable
 let paintColor;
+
 //the visual graphics
 let painting;
+
+//paint time 
+let paintTime = 0;
 
 //easel img 
 let easelImg;
@@ -121,6 +138,10 @@ async function setup() {
     trashImg = await loadImage('assets/images/craiyon_205032_image.png');
     bowlImg = await loadImage('assets/images/craiyon_141437_image.png');
     swingImg = await loadImage('assets/images/vecteezy_simple-wooden-swing-with-rope-hanging-isolated_73682323.png');
+
+    //load sounds
+    cryingSound = await loadSound('assets/sounds/753414__kevp888__240811_165557_fr_toddler_crying.wav');
+    bgMusic = await loadSound('assets/sounds/759641__migfus20__emotional-piano.mp3');
 
     //load fairy dress strand parts
     braidImgs = [
@@ -229,11 +250,15 @@ function drawPaintCanvas() {
             mouseX - paintingBox.x,
             mouseY - paintingBox.y
         );
+
+        paintTime += deltaTime;
     }
 
     image(easelImg, easel.x, easel.y, easel.w, easel.h);
     //shows the image/painting 
     image(painting, paintingBox.x, paintingBox.y);
+
+    unlockStory(paintTime, "As a small child in preschool, my favourite station during activities was always painting. It felt like the one place where I could be in solitude and happiness in the bursting ability to create.")
 }
 
 /**
@@ -303,7 +328,7 @@ function drawBraid() {
     //if  the braidcrosses is done the story is revealed
     if (braidCrosses.length >= 8) {
 
-        memoryStoryTxt('bleh bleh bleh');
+        memoryStoryTxt("I used to own a fairy Halloween costume that I wore year-round; when bored, I taught myself how to braid with the strands that looked like long leaves. A calming pastime that I hold dear.");
 
 
     }
@@ -348,7 +373,7 @@ function drawSwing() {
     pop();
 
     //5 secs of swinging unlocks a story element
-    unlockStory(swingTime, 'bleh bleh bleh');
+    unlockStory(swingTime, "As a kid, swinging at recess was always fun, not even necessarily being the one on the swing but being a vehicle to bring my friends joy through pushing their swing.");
 
 
 }
@@ -362,9 +387,23 @@ function memoryNameTxt() {
 }
 
 function memoryStoryTxt(message) {
-    fill(255);
-    textSize(50);
-    text(message, 500, 500);
+
+    //text slowly fades in 
+    storyFade = min(storyFade + 3, 255);
+
+    stroke(0, storyFade);
+    strokeWeight(1);
+    fill(255, storyFade);
+
+    //font
+    textFont('Kristen ITC')
+    textSize(30);
+    textAlign(CENTER, CENTER);
+    //text within the box
+    text(message, 200, 520, width - 400, 220);
+
+    //reset alignment 
+    textAlign(LEFT, BASELINE);
 }
 
 
@@ -402,6 +441,16 @@ function detectObjectOnMouse(x, y, w, h) {
  * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
 */
 function mousePressed() {
+
+    //bg music on first click and then loads and loops
+    if (bgMusic && !musicOn) {
+        //loops 
+        bgMusic.loop(true);
+        //plays
+        bgMusic.play();
+
+        musicOn = true;
+    }
 
     if (currentMemory === 'mirror') {
 
@@ -452,11 +501,12 @@ function mousePressed() {
 }
 
 /**
- * Returns to mirror scene and hides the button
+ * Returns to mirror scene and hides the button. resets fade 
 */
 function returnToMirror() {
     currentMemory = 'mirror';
     homeButton.hide();
+    storyFade = 0;
 }
 /**
  * draws the trash and pj images 
@@ -474,12 +524,17 @@ function drawPjs() {
         //drws pjs
         image(pjsImg, pjs.x, pjs.y, pjsImg.width / 2, pjsImg.height / 2);
     }
-    //placeholder text :p
-    else {
-        memoryStoryTxt('bleh bleh bleh');
-    }
+
     //draws trashcan
     image(trashImg, trashCan.x, trashCan.y);
+
+    if (pjsInGarbage === true) {
+
+        //story text
+        memoryStoryTxt("I would always wear the same pyjamas as a kid, with the small pink pattern. I eventually grew too big for them, and they had formed small little holes, and with that they had to be thrown out. I cried and shrieked as my attachment to objects was unforgiving.");
+
+    }
+
 }
 /**
  * on mouse release the pjs aren't draggable. When on the trashcan the pj's are not visible.
@@ -489,10 +544,14 @@ function mouseReleased() {
     if (draggablePjs === true && detectObjectOnMouse(trashCan.x, trashCan.y, trashImg.width, trashImg.height)) {
         //pjs aren't drawn
         pjsInGarbage = true;
+
+        //play crying sound
+        cryingSound.play();
     }
 
     draggablePjs = false;
 }
+
 /**
  * detects if the mouse is inside the batter and that mouse pressed is true.
 */
@@ -527,7 +586,7 @@ function drawBatter() {
     image(batter, batterBox.x, batterBox.y);
 
     //5 secs of erasing batter unlocks a story element
-    unlockStory(eraseBatterTime, 'bleh bleh bleh');
+    unlockStory(eraseBatterTime, "My mom used to bake apple muffins, and I, as a child, would love nothing more than licking the leftover batter. My mom would offer happily and smile at my glee.");
 
 }
 /**
